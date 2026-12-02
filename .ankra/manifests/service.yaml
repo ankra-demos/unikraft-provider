@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: unikraft-provider
+  labels:
+    app.kubernetes.io/name: unikraft-provider
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: unikraft-provider
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8081
+      protocol: TCP
