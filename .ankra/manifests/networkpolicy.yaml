@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: unikraft-provider
+  labels:
+    app.kubernetes.io/name: unikraft-provider
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: unikraft-provider
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+    - ports:
+        - port: 8081
+          protocol: TCP
