@@ -23,7 +23,7 @@ workspace:
   size: "10Gi"
   access: "rwo"
 defaults:
-  timeout: "90m"
+  timeout: "30m"
   network: "egress-https"
 permissions:
   contents: "read"
