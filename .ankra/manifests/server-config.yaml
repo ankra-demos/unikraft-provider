@@ -1,0 +1,17 @@
+# Server configuration for the unikraft-provider manager (--server-config).
+# Ankra sets every declared containerPort to the application's target_port
+# (8080), so the health endpoint has to be the one thing listening there. The
+# metrics server defaults to :8080 as well, so it is turned off here ("0"), the
+# same as compute and dns on this cluster. Every other field keeps its default.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: unikraft-provider-server-config
+  labels:
+    app.kubernetes.io/name: unikraft-provider
+data:
+  config.yaml: |
+    apiVersion: apiserver.config.datumapis.com/v1alpha1
+    kind: UnikraftProvider
+    metricsServer:
+      bindAddress: "0"
