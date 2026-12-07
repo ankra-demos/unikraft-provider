@@ -45,8 +45,9 @@ spec:
           image: registry.ankra.cloud/org-ebd4ef7e-c8d3-408e-b539-7a6443df77a0/unikraft-provider:${{ ankra.image_tag }}
           imagePullPolicy: IfNotPresent
           args:
-            - --health-probe-bind-address=:8081
+            - --health-probe-bind-address=:8080
             - --leader-elect=false
+            - --server-config=/etc/unikraft-provider/config.yaml
           securityContext:
             readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
@@ -57,7 +58,7 @@ spec:
                 - ALL
           ports:
             - name: http
-              containerPort: 8081
+              containerPort: 8080
               protocol: TCP
           env:
             - name: ANKRA_RELEASE
@@ -65,6 +66,9 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
+            - name: server-config
+              mountPath: /etc/unikraft-provider
+              readOnly: true
           startupProbe:
             httpGet:
               path: /healthz
@@ -94,3 +98,6 @@ spec:
       volumes:
         - name: tmp
           emptyDir: {}
+        - name: server-config
+          configMap:
+            name: unikraft-provider-server-config
