@@ -33,7 +33,7 @@ stages:
   - name: "test"
     kind: "run"
     image: "golang:1.27-alpine"
-    run: "mkdir -p $GOTMPDIR && go test ./..."
+    run: "mkdir -p $GOTMPDIR && for i in 1 2 3 4 5; do go mod download && break; if [ $i -eq 5 ]; then exit 1; fi; echo go mod download attempt $i failed, retrying; sleep $((i * 20)); done && go test ./..."
     needs:
       - "checkout"
     env:

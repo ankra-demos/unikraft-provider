@@ -1,0 +1,37 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: unikraft-provider
+  name: unikraft-provider-manager-role
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+- apiGroups: [""]
+  resources: ["nodes"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["services"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+- apiGroups: ["compute.datumapis.com"]
+  resources: ["instances", "instances/status"]
+  verbs: ["get", "list", "watch", "update", "patch"]
+- apiGroups: ["compute.datumapis.com"]
+  resources: ["instancetypes"]
+  verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: unikraft-provider-manager-rolebinding
+  labels:
+    app.kubernetes.io/name: unikraft-provider
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: unikraft-provider-manager-role
+subjects:
+  - kind: ServiceAccount
+    name: unikraft-provider
+    namespace: datum
